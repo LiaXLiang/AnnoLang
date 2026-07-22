@@ -157,7 +157,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+
+  /*
+    关键：允许整个 header 自然换行。
+    不要让右侧按钮硬挤在同一行。
+  */
+  flex-wrap: wrap;
+
+  gap: 12px 18px;
   padding: 2px 4px 14px;
 }
 
@@ -167,16 +174,26 @@
   margin: 0;
   font-size: 24px;
   letter-spacing: -0.03em;
+  flex: 0 0 auto;
 }
 
 .toolbar {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+
+  /*
+    关键：正常情况下 toolbar 内部不要自己断行。
+    它应该作为一整组换到下一行。
+  */
+  flex-wrap: nowrap;
+
   gap: 9px;
-  flex-wrap: wrap;
   color: var(--muted);
   font-size: 14px;
+
+  flex: 0 0 auto;
+  min-width: max-content;
 }
 
 
@@ -254,19 +271,41 @@
 .viewer-header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: flex-end;
+
+  /*
+    关键：让 View Saved PDF 和 toolbar 作为两个整体换行。
+  */
+  flex-wrap: wrap;
+
+  gap: 12px 14px;
+
+  /*
+    允许它在剩余空间里收缩，但不压缩内部按钮文字。
+  */
+  flex: 1 1 520px;
+  min-width: 0;
 }
 
-.view-saved-pdf-button {
-  border: 1px solid rgba(147, 197, 253, 0.45);
-  border-radius: 999px;
-  padding: 11px 18px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-  color: white;
-  font-weight: 850;
-  cursor: pointer;
-  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.28);
+.viewer-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  /*
+    关键：让 View Saved PDF 和 toolbar 作为两个整体换行。
+  */
+  flex-wrap: wrap;
+
+  gap: 12px 14px;
+
+  /*
+    允许它在剩余空间里收缩，但不压缩内部按钮文字。
+  */
+  flex: 1 1 520px;
+  min-width: 0;
 }
+
 
 .saved-pdf-modal-overlay {
   position: fixed;
